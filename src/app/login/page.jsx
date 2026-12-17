@@ -38,7 +38,7 @@ const SigninPage = () => {
             const { data, error } = await authClient.signIn.email({
                 email,
                 password,
-                callbackURL: "/",
+                callbackURL: "/dashboard",
             });
 
             if (error) {
@@ -47,7 +47,7 @@ const SigninPage = () => {
                 );
             }
 
-            router.push("/");
+            router.push("/dashboard");
             router.refresh();
 
         } catch (error) {

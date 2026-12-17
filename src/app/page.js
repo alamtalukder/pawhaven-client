@@ -1,10 +1,19 @@
+import FeaturedPets from "@/components/FeaturedPets";
 import Hero from "@/components/Hero";
-import Image from "next/image";
+import PetCareTips from "@/components/PetCareTips";
+import SuccessStories from "@/components/SuccessStories";
+import WhyAdoptPets from "@/components/WhyAdoptPets";
 
 export default function Home() {
   return (
-    <div>
-        <Hero/>
-    </div>
+    <main>
+      
+      <Hero/>
+      <FeaturedPets/>
+      <WhyAdoptPets/>
+      <SuccessStories/>
+      <PetCareTips/>
+  
+    </main>
   );
 }

@@ -1,13 +1,12 @@
 "use client"
 import { authClient } from "@/lib/auth-client";
-import { Avatar, AvatarImage } from "@heroui/react";
-import { Heart, Menu, PawPrint, UserRoundKey, UsersRound } from "lucide-react";
+
+import { Menu, PawPrint, UserRoundKey, UsersRound } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import UserDropdown from "./UserDropdown";
 
 const Navbar = () => {
     const { data: session, isPending } = authClient.useSession();
-    const [user, setUser] = useState(null);
 
     const handleLogout = async () => {
         await authClient.signOut();
@@ -40,18 +39,15 @@ const Navbar = () => {
                     </Link>
 
                     <Link className="font-medium text-slate-700 transition hover:text-orange-500" href={'/all-pets'}>
-                        Pets
+                        All Pets
                     </Link>
 
-                    <Link href={'/how-it-works'} className="font-medium text-slate-700 transition hover:text-orange-500">
-                        How It Works
+                    <Link href={'/my-requests'} className="font-medium text-slate-700 transition hover:text-orange-500">
+                        My Requests
                     </Link>
 
-                    <Link href={'/about'} className="font-medium text-slate-700 transition hover:text-orange-500">
-                        About
-                    </Link>
-                    <Link href={'/contact'} className="font-medium text-slate-700 transition hover:text-orange-500">
-                        Contact
+                    <Link href={'/add-pets'} className="font-medium text-slate-700 transition hover:text-orange-500">
+                        Add Pet
                     </Link>
 
                 </div>
@@ -59,17 +55,9 @@ const Navbar = () => {
                 {/* Right Side */}
                 {session?.user ? (
                     <div className="flex items-center gap-4">
-                        <span>
-                            <Avatar>
-                                <AvatarImage referrerPolicy="no-referrer" src={user?.image} />
-                                <Avatar.Fallback>{session.user.name}</Avatar.Fallback>
-                            </Avatar>
-                        </span>
-
-                        <button onClick={handleLogout} className="flex items-center gap-2 cursor-pointer rounded-xl bg-[#183B56] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#F68B1F]">
-                            Logout
-                        </button>
-
+                        <div className="flex items-center gap-4">
+                            < UserDropdown/> 
+                        </div>
                     </div>
                 ) : (
 
@@ -80,10 +68,6 @@ const Navbar = () => {
 
                         <Link href={"/signup"} className="flex items-center gap-2 rounded-xl bg-[#183B56] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#F68B1F]"> <UsersRound size={18} />
                             Sign Up
-                        </Link>
-
-                        <Link href={'/add-pets'} className="flex items-center gap-2 rounded-xl bg-[#183B56] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#F68B1F]"> <Heart size={18} />
-                            Adopt a Pet
                         </Link>
                     </div>
                 )}
